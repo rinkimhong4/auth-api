@@ -23,7 +23,7 @@ export const createOrder = async (req, res) => {
 // Get orders for current user
 export const getUserOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user._id });
+    const orders = await Order.find({ user: req.user._id }).sort({ date: -1 });
     res.json(orders);
   } catch (err) {
     res.status(500).json({ message: err.message });
